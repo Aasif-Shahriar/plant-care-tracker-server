@@ -29,8 +29,14 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
 
+    const plantsCollection = client.db("PlantsDB").collection("plants")
 
 
+    app.post('/plants',async(req,res)=>{
+        const newPlants = req.body
+        const result = await plantsCollection.insertOne(newPlants)
+        res.send(result)
+    })
 
 
 
