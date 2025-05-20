@@ -1,5 +1,5 @@
 const express = require("express");
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const cors = require("cors");
 const app = express();
 require("dotenv").config();
@@ -36,13 +36,28 @@ async function run() {
       res.send(result);
     });
 
+    //get all plants
     app.get("/plants", async (req, res) => {
-        const cursor = plantsCollection.find()
-        const result = await cursor.toArray()
-        res.send(result)
+      const cursor = plantsCollection.find();
+      const result = await cursor.toArray();
+      res.send(result);
+    });
+    
+    //get latest 6 plants by id
+    app.get("/plants/latest", async (req, res) => {
+      const cursor = plantsCollection.find().sort({ _id: -1 }).limit(6);
+      const result = await cursor.toArray();
+      res.send(result);
     });
 
-    
+    //get one plants by their id
+    app.get("/plants/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await plantsCollection.findOne(query);
+      res.send(result);
+    });
+
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
