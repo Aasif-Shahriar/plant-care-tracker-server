@@ -1,14 +1,13 @@
 const express = require("express");
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion } = require("mongodb");
 const cors = require("cors");
 const app = express();
-require('dotenv').config()
+require("dotenv").config();
 const port = process.env.PORT || 3000;
 
-
 //middleware
-app.use(cors())
-app.use(express.json())
+app.use(cors());
+app.use(express.json());
 
 // console.log(process.env.PTC_DB_USER);
 // console.log(process.env.PTC_DB_PASS);
@@ -21,7 +20,7 @@ const client = new MongoClient(uri, {
     version: ServerApiVersion.v1,
     strict: true,
     deprecationErrors: true,
-  }
+  },
 });
 
 async function run() {
@@ -29,31 +28,39 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
 
-    const plantsCollection = client.db("PlantsDB").collection("plants")
+    const plantsCollection = client.db("PlantsDB").collection("plants");
 
+    app.post("/plants", async (req, res) => {
+      const newPlants = req.body;
+      const result = await plantsCollection.insertOne(newPlants);
+      res.send(result);
+    });
 
-    app.post('/plants',async(req,res)=>{
-        const newPlants = req.body
-        const result = await plantsCollection.insertOne(newPlants)
+    app.get("/plants", async (req, res) => {
+        const cursor = plantsCollection.find()
+        const result = await cursor.toArray()
         res.send(result)
-    })
+    });
 
-
+    
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
-    console.log("Pinged your deployment. You successfully connected to MongoDB!");
+    console.log(
+      "Pinged your deployment. You successfully connected to MongoDB!"
+    );
   } finally {
     // await client.close();
   }
 }
 run().catch(console.dir);
 
+app.get("/", (req, res) => {
+  res.send(
+    "plant-care-tracker server is growing and making the world beautiful!"
+  );
+});
 
-app.get('/', (req,res)=>{
-res.send("plant-care-tracker server is growing and making the world beautiful!")
-})
-
-app.listen(port,()=>{
-    console.log(`plant-care-tracker server is running on port ${port}`);
-})
+app.listen(port, () => {
+  console.log(`plant-care-tracker server is running on port ${port}`);
+});
