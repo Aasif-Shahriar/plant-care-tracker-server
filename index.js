@@ -26,9 +26,10 @@ const client = new MongoClient(uri, {
 async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
+    // await client.connect();
 
     const plantsCollection = client.db("PlantsDB").collection("plants");
+    const usersCollection = client.db("PlantsDB").collection("users");
 
     app.post("/plants", async (req, res) => {
       const newPlants = req.body;
@@ -42,7 +43,7 @@ async function run() {
       const result = await cursor.toArray();
       res.send(result);
     });
-    
+
     //get latest 6 plants by id
     app.get("/plants/latest", async (req, res) => {
       const cursor = plantsCollection.find().sort({ _id: -1 }).limit(6);
@@ -57,6 +58,13 @@ async function run() {
       const result = await plantsCollection.findOne(query);
       res.send(result);
     });
+
+    //users db
+    app.post('/plants-user',async(req,res)=>{
+        const newUser = req.body
+        const result = await usersCollection.insertOne(newUser)
+        res.send(result)
+    })
 
 
     // Send a ping to confirm a successful connection
