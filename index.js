@@ -26,7 +26,7 @@ const client = new MongoClient(uri, {
 async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
+    // await client.connect();
 
     const plantsCollection = client.db("PlantsDB").collection("plants");
     const usersCollection = client.db("PlantsDB").collection("users");
