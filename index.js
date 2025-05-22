@@ -69,7 +69,7 @@ async function run() {
     })
 
     //update user's plant
-    app.put('/plants/user/:id',async(req,res)=>{
+    app.put('/plants/:id',async(req,res)=>{
         const id = req.params.id
         const filter = {_id: new ObjectId(id)}
         const options = {upset: true}
