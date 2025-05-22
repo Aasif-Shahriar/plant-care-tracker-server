@@ -59,6 +59,16 @@ async function run() {
       res.send(result);
     });
 
+
+    //sorting plants collection based on useremail
+    app.get('/plants/user/:email',async(req,res)=>{
+        const email = req.params.email
+        const query = {userEmail: email}
+        const result = await plantsCollection.find(query).toArray()
+        res.send(result)
+    })
+
+
     //users APIs
     //get user
     app.get("/plants-user", async (req, res) => {
@@ -66,12 +76,14 @@ async function run() {
       res.send(result);
     });
 
+
     app.post("/plants-user", async (req, res) => {
       const newUser = req.body;
       console.log(newUser);
       const result = await usersCollection.insertOne(newUser);
       res.send(result);
     });
+
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
