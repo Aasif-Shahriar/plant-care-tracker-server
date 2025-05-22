@@ -68,6 +68,19 @@ async function run() {
         res.send(result)
     })
 
+    //update user's plant
+    app.put('/plants/user/:id',async(req,res)=>{
+        const id = req.params.id
+        const filter = {_id: new ObjectId(id)}
+        const options = {upset: true}
+        const updatedPlant = req.body
+        const updatedDoc = {
+            $set: updatedPlant
+        }
+        const result = await plantsCollection.updateOne(filter, updatedDoc, options)
+        res.send(result)
+    })
+
     app.delete('/plants/:id',async(req,res)=>{
         const id = req.params.id
         const query = {_id: new ObjectId(id)}
