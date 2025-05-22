@@ -59,35 +59,37 @@ async function run() {
       res.send(result);
     });
 
-
     //sorting plants collection based on useremail
-    app.get('/plants/user/:email',async(req,res)=>{
-        const email = req.params.email
-        const query = {userEmail: email}
-        const result = await plantsCollection.find(query).toArray()
-        res.send(result)
-    })
+    app.get("/plants/user/:email", async (req, res) => {
+      const email = req.params.email;
+      const query = { userEmail: email };
+      const result = await plantsCollection.find(query).toArray();
+      res.send(result);
+    });
 
     //update user's plant
-    app.put('/plants/:id',async(req,res)=>{
-        const id = req.params.id
-        const filter = {_id: new ObjectId(id)}
-        const options = {upset: true}
-        const updatedPlant = req.body
-        const updatedDoc = {
-            $set: updatedPlant
-        }
-        const result = await plantsCollection.updateOne(filter, updatedDoc, options)
-        res.send(result)
-    })
+    app.put("/plants/:id", async (req, res) => {
+      const id = req.params.id;
+      const filter = { _id: new ObjectId(id) };
+      const options = { upsert: true };
+      const updatedPlant = req.body;
+      const updatedDoc = {
+        $set: updatedPlant,
+      };
+      const result = await plantsCollection.updateOne(
+        filter,
+        updatedDoc,
+        options
+      );
+      res.send(result);
+    });
 
-    app.delete('/plants/:id',async(req,res)=>{
-        const id = req.params.id
-        const query = {_id: new ObjectId(id)}
-        const result = await plantsCollection.deleteOne(query)
-        res.send(result)
-    })
-
+    app.delete("/plants/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await plantsCollection.deleteOne(query);
+      res.send(result);
+    });
 
     //users APIs
     //get user
@@ -96,14 +98,12 @@ async function run() {
       res.send(result);
     });
 
-
     app.post("/plants-user", async (req, res) => {
       const newUser = req.body;
       console.log(newUser);
       const result = await usersCollection.insertOne(newUser);
       res.send(result);
     });
-
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
